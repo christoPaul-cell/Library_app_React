@@ -1,0 +1,133 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  scroll-behavior: smooth;
+}
+
+html, body {
+  width: 100%;
+  height: 100%;
+  font-family: 'Inter', sans-serif;
+  font-size: 16px;
+  line-height: 1.6;
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+/* Light Mode */
+body {
+  background-color: #f8f9fc;
+  color: #111827;
+}
+
+/* Dark Mode */
+body.dark {
+  background-color: #0b1020;
+  color: #e6eef8;
+}
+
+/* Links */
+a {
+  text-decoration: none;
+  color: inherit;
+  transition: opacity 0.2s, color 0.2s;
+}
+
+a:hover {
+  opacity: 0.8;
+}
+
+/* Typography defaults */
+h1, h2, h3, h4, h5, h6 {
+  font-weight: 700;
+  color: inherit;
+}
+
+p {
+  color: inherit;
+  line-height: 1.6;
+}
+
+/* ======================== */
+/* Utility Classes */
+/* ======================== */
+.text-center { text-align: center; }
+.hidden { display: none; }
+.flex { display: flex; }
+.items-center { align-items: center; }
+.justify-center { justify-content: center; }
+.gap-2 { gap: 0.5rem; }
+.gap-4 { gap: 1rem; }
+.gap-6 { gap: 1.5rem; }
+.w-full { width: 100%; }
+.max-w-5xl { max-width: 80rem; }
+.mx-auto { margin-left: auto; margin-right: auto; }
+.px-6 { padding-left: 1.5rem; padding-right: 1.5rem; }
+.pt-28 { padding-top: 7rem; }
+.pb-12 { padding-bottom: 3rem; }
+.rounded-lg { border-radius: 0.75rem; }
+.rounded-xl { border-radius: 1rem; }
+
+/* ======================== */
+/* Animations & Transitions */
+/* ======================== */
+.fade-down {
+  opacity: 0;
+  transform: translateY(-10px);
+  animation: fadeDown 0.6s ease-out forwards;
+}
+
+@keyframes fadeDown {
+  from { opacity: 0; transform: translateY(-10px);}
+  to { opacity: 1; transform: translateY(0);}
+}
+
+.transition {
+  transition: all 0.25s ease;
+}
+
+.hover\:scale-105:hover {
+  transform: scale(1.05);
+}
+
+.hover\:translate-y-1:hover {
+  transform: translateY(-4px);
+}
+
+/* ======================== */
+/* Scrollbar Styling */
+/* ======================== */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #f1f1f1;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #6366f1;
+  border-radius: 10px;
+}
+
+body.dark ::-webkit-scrollbar-track {
+  background: #1f2937;
+}
+
+body.dark ::-webkit-scrollbar-thumb {
+  background: #6366f1;
+}
+
+/* ======================== */
+/* Responsive Helpers */
+/* ======================== */
+@media (max-width: 768px) {
+  .text-sm { font-size: 0.875rem; }
+  .px-4 { padding-left: 1rem; padding-right: 1rem; }
+  .pt-20 { padding-top: 5rem; }
+}
